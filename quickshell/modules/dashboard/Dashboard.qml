@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Shapes
+import QtQuick.Effects
 import Quickshell
 import Quickshell.Widgets
 import qs.common
@@ -81,6 +82,31 @@ Overlay {
         width: panel.width + 40
         height: (panel.height + 40) * Math.min(1, win.progress * 1.15)
         clip: true
+
+        // lith: subtle drop shadow lifting the whole panel. Sits inside reveal's
+        // ~20px clip padding. Source is a plain shape (not `panel`) so the live
+        // cards aren't rendered to an offscreen layer every frame.
+        Rectangle {
+            id: panelShadowSrc
+            x: panel.x
+            y: panel.y
+            width: panel.width
+            height: panel.height
+            radius: panel.radius
+            color: "black"
+            visible: false
+            layer.enabled: true
+        }
+        MultiEffect {
+            anchors.fill: panelShadowSrc
+            source: panelShadowSrc
+            opacity: panel.opacity
+            blurEnabled: false
+            shadowEnabled: true
+            shadowColor: Qt.rgba(0, 0, 0, 0.4)
+            shadowBlur: 0.4
+            shadowVerticalOffset: 3
+        }
 
         Rectangle {
             id: panel

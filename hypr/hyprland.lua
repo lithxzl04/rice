@@ -105,17 +105,17 @@ hl.config({
     decoration = {
         rounding         = 10,
         active_opacity   = 1.0,
-        inactive_opacity = 0.92,
+        inactive_opacity = 1.0,
 
         blur = {
             enabled  = true,
-            size     = 6,
-            passes   = 3,
+            size     = 3,
+            passes   = 1,
             vibrancy = 0.2,
         },
 
         shadow = {
-            enabled      = true,
+            enabled      = false,
             range        = 12,
             render_power = 3,
             color        = c.shadow,
@@ -150,7 +150,7 @@ hl.animation({ leaf = "windows",          enabled = true, speed = 3,   bezier = 
 hl.animation({ leaf = "border",           enabled = true, speed = 10,  bezier = "default" })
 hl.animation({ leaf = "fade",             enabled = true, speed = 2.5, bezier = "md3_decel" })
 hl.animation({ leaf = "workspaces",       enabled = true, speed = 3.5, bezier = "overshot",  style = "slide" })
-hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3,   bezier = "md3_decel", style = "slidevert" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 5,   bezier = "md3_decel", style = "fade" })
 
 ------------------
 ---- GESTURES ----
